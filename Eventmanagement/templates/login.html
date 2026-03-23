@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Event Management Login</h2>
+   <form id="loginForm" method="POST" action="{{ url_for('login') }}">
+
+  <div class="input-group">
+    <label for="username">Full Name</label>
+    <input type="text" id="username" name="username" placeholder="Enter Name" required>
+  </div>
+
+  <div class="input-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter password" required>
+  </div>
+
+  <button type="submit">Login</button>
+
+  <div class="input-group"> 
+      <p>Forgot password? <a href="{{ url_for('forget_password') }}">Click here</a></p>
+      <p>New user? <a href="{{ url_for('register') }}">Register</a></p>
+      <p>Admin? <a href="{{ url_for('admin.admin_login') }}">Admin Login</a></p>
+  </div>
+
+</form>
+
+<p id="error-msg"></p>
+  
+  </div>
+  <script src="{{ url_for('static', filename='Js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Event Booking Summary</h2>
+
+    <!-- UPDATED FORM (connected to Python backend) -->
+    <form id="bookingForm" action="{{ url_for('payment_page') }}" method="POST">
+
+        <label>Your Name</label>
+        <input type="text" id="name" name="full_name" placeholder="Enter your name" required>
+
+        <label>Mobile Number</label>
+        <input type="text" id="mobile" name="mobile_no" placeholder="Enter your number" required>
+
+        <label>Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label>Event Date</label>
+        <input type="text" id="date" name="date" placeholder="Enter Date" required>
+
+        <label>Selected Event</label>
+        <input type="text" id="eventName" name="event_name" readonly>
+
+        <label>Food Price</label>
+        <input type="text" id="foodPrice" name="food_items" readonly>
+
+        <label>Venue Price</label>
+        <input type="text" id="venuePrice" name="venue" readonly>
+
+        <label>Decoration Price</label>
+        <input type="text" id="decorationPrice" name="decoration" readonly>
+
+        <label>Guest Count</label>
+        <input type="number" id="guests" name="guest_count" placeholder="Enter number of guests" required>
+
+        <label>Service Charge</label>
+        <input type="text" id="serviceCharge" readonly>
+
+        <h3>Total Price: ₹ <span id="totalPrice">0</span></h3>
+
+        <!-- SUBMIT BUTTON sends data to database -->
+        <button type="submit" id="bookBtn">Book Now</button>
+
+        <!-- (Optional) Update / Delete Buttons -->
+        <button type="button" id="updateBtn" class="yellowBtn">Update Booking</button>
+        <button type="button" id="deleteBtn" class="redBtn">Delete Order</button>
+
+    </form>
+
+    <p class="note">
+        <b>Note:</b> You can cancel & Update the order within 24 hours.
+    </p>
+
+</div>
+
+<script src="{{ url_for('static', filename='Js/booking.js') }}"></script>
+</body>
+</html>

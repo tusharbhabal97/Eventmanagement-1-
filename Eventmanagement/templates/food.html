@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maharashtra Event Menu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/food.css') }}">
+  <style>
+    .dish-item { display: flex; gap: 10px; margin: 5px 0; }
+    input[type="number"] { width: 50px; }
+    .summary table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .summary th, .summary td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Maharashtra Event Food Menu</h2>
+
+  <form method="POST" id="foodForm" action="{{ url_for('food') }}">
+    <input type="hidden" name="booking_id" value="{{ booking_id }}">
+
+    <!-- Startup Section -->
+    <div class="section" id="startupSection">
+      <h3>Startup</h3>
+      {% for food in foods %}
+        {% if food.category == 'Startup' %}
+        <div class="dish-item">
+          <span>{{ food.name }} - ₹{{ food.price }}</span>
+          <input type="hidden" name="food_id[]" value="{{ food.id }}">
+          <input type="number" name="quantity[]" placeholder="0" min="0" value="0" data-price="{{ food.price }}" data-name="{{ food.name }}" data-category="Startup">
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Main Course Section -->
+    <div class="section" id="mainSection">
+      <h3>Main Course</h3>
+      {% for food in foods %}
+        {% if food.category == 'Main' %}
+        <div class="dish-item">
+          <span>{{ food.name }} - ₹{{ food.price }}</span>
+          <input type="hidden" name="food_id[]" value="{{ food.id }}">
+          <input type="number" name="quantity[]" placeholder="0" min="0" value="0" data-price="{{ food.price }}" data-name="{{ food.name }}" data-category="Main">
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Dessert Section -->
+    <div class="section" id="dessertSection">
+      <h3>Dessert</h3>
+      {% for food in foods %}
+        {% if food.category == 'Dessert' %}
+        <div class="dish-item">
+          <span>{{ food.name }} - ₹{{ food.price }}</span>
+          <input type="hidden" name="food_id[]" value="{{ food.id }}">
+          <input type="number" name="quantity[]" placeholder="0" min="0" value="0" data-price="{{ food.price }}" data-name="{{ food.name }}" data-category="Dessert">
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary">
+      <h3>Order Summary</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Dish</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="orderTableBody">
+          <tr><td colspan="5" style="text-align:center;">No items selected</td></tr>
+        </tbody>
+      </table>
+      <h2>Grand Total: ₹<span id="grandTotal">0</span></h2>
+    </div>
+
+    <div class="buttons">
+      <button type="button" onclick="confirmOrder()">Confirm</button>
+      <button type="submit">Next</button>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  const qtyInputs = document.querySelectorAll('input[name="quantity[]"]');
+  const orderTableBody = document.getElementById("orderTableBody");
+  const grandTotalEl = document.getElementById("grandTotal");
+  const foodForm = document.getElementById("foodForm");
+
+  qtyInputs.forEach(input => input.addEventListener("input", updateOrder));
+  foodForm.addEventListener("submit", () => {
+    localStorage.setItem("foodPrice", grandTotalEl.textContent || "0");
+  });
+
+  function updateOrder() {
+    let grandTotal = 0;
+    let rows = [];
+
+    qtyInputs.forEach(input => {
+      const qty = parseInt(input.value) || 0;
+      if(qty > 0){
+        const name = input.dataset.name;
+        const price = parseFloat(input.dataset.price);
+        const category = input.dataset.category;
+        const subtotal = price * qty;
+        grandTotal += subtotal;
+
+        rows.push(`
+          <tr>
+            <td>${category}</td>
+            <td>${name}</td>
+            <td>₹${price}</td>
+            <td>${qty}</td>
+            <td>₹${subtotal}</td>
+          </tr>
+        `);
+      }
+    });
+
+    orderTableBody.innerHTML = rows.length ? rows.join("") :
+      '<tr><td colspan="5" style="text-align:center;">No items selected</td></tr>';
+
+    grandTotalEl.textContent = grandTotal;
+  }
+
+  function confirmOrder(){
+    alert("Order confirmed!\nTotal: ₹" + grandTotalEl.textContent);
+  }
+</script>
+
+</body>
+</html>

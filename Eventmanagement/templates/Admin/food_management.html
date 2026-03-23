@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Food Items</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/food.css') }}">
+  <style>
+    table { width:100%; border-collapse: collapse; margin-top:20px; }
+    table, th, td { border:1px solid #ccc; }
+    th, td { padding:10px; text-align:left; }
+    .btn { padding:5px 10px; margin:2px; cursor:pointer; }
+    .add-form, .edit-form { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<h2>Manage Food Items</h2>
+
+<!-- Add Food -->
+<div class="add-form">
+  <h3>Add New Food Item</h3>
+  <form method="POST">
+    <input type="hidden" name="action" value="add">
+    Name: <input type="text" name="name" required>
+    Category:
+    <select name="category" required>
+      <option value="Startup">Startup</option>
+      <option value="Main">Main</option>
+      <option value="Dessert">Dessert</option>
+    </select>
+    Price: <input type="number" name="price" min="1" required>
+    <button type="submit" class="btn">Add</button>
+  </form>
+</div>
+
+<!-- Food Items Table -->
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for food in foods %}
+    <tr>
+      <form method="POST">
+        <input type="hidden" name="food_id" value="{{ food.id }}">
+        <td>{{ food.id }}</td>
+        <td><input type="text" name="name" value="{{ food.name }}" required></td>
+        <td>
+          <select name="category" required>
+            <option value="Startup" {% if food.category=='Startup' %}selected{% endif %}>Startup</option>
+            <option value="Main" {% if food.category=='Main' %}selected{% endif %}>Main</option>
+            <option value="Dessert" {% if food.category=='Dessert' %}selected{% endif %}>Dessert</option>
+          </select>
+        </td>
+        <td><input type="number" name="price" min="1" value="{{ food.price }}" required></td>
+        <td>
+          <button type="submit" name="action" value="edit" class="btn">Edit</button>
+          <button type="submit" name="action" value="delete" class="btn" onclick="return confirm('Are you sure?')">Delete</button>
+        </td>
+      </form>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</body>
+</html>

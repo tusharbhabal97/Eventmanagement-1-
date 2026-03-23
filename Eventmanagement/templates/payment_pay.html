@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/payment_pay.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>UPI Payment</h2>
+
+    <p><strong>Total Amount:</strong> ₹<span id="totalAmt">0</span></p>
+
+    <div class="upi-box">
+        <h3>Scan & Pay</h3>
+        <img src="{{ url_for('static', filename='images/QR_code.jpg') }}" alt="UPI QR Code" class="qr">
+       
+        <input type="text" id="txn" placeholder="Enter UPI Transaction ID">
+    </div>
+
+    <button id="confirmPay">Confirm Payment</button>
+</div>
+
+<script src="{{ url_for('static', filename='Js/payment_pay.js') }}"></script>
+
+</body>
+</html>
